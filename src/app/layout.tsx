@@ -27,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <Suspense fallback={<div className="h-16" />}>
-          <NavbarComponent />
+          {/* <NavbarComponent /> */}
         </Suspense>
         {children}
       </body>

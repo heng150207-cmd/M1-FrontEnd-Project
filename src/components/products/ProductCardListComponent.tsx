@@ -45,7 +45,7 @@ export default function ProductCardListComponent({
                 description={description}
                 price={price}
                 category={category}
-                products={[]}
+                products={[]}              
               />
             </Link>
           ),

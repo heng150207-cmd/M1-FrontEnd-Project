@@ -9,10 +9,16 @@ const getAllProducts = () =>
     .catch((error) => error);
 
 export default function ProductPage() {
-  const productList = getAllProducts();
+  const productList = fetch(`${process.env.DUMMY_API_URL}/products?limit=0`)
+    .then((res) => {
+      if (!res.ok) throw new Error("Failed to fetch products");
+      return res.json();
+    })
+    .then((data) => data.products);
   return (
     <Suspense fallback={<ProductListSkeleton />}>
       <ProductCardListComponent product={productList} />
+      
     </Suspense>
   );
 }
