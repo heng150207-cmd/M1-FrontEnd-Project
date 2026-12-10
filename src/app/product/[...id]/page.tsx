@@ -1,6 +1,6 @@
+import SearcParamComponent from "@/components/optimization/SearchParamComponent";
 import { ProductDetailComponent } from "@/components/products/detail/ProductDetailComponent";
 import { ProductDetailSectionSkeleton } from "@/components/products/skeleton/ProductDetailSkeleton";
-import CategoryProductListComponent from "@/components/swr/CategoryProductListComponent";
 import { Suspense } from "react";
 
 export default async function ProductDetailPage({
@@ -10,18 +10,25 @@ export default async function ProductDetailPage({
 }) {
   const { id } = await params;
 
-  const getSingleProduct = fetch(
-    `${process.env.DUMMY_API_URL}/products/${id}`,
-  ).then((res) => res.json());
+  const product = fetch(`${process.env.DUMMY_API_URL}/products/${id}`).then(
+    (res) => res.json(),
+  );
 
   return (
     <>
       <Suspense fallback={<ProductDetailSectionSkeleton />}>
-        <ProductDetailComponent product={getSingleProduct} />
+        <ProductDetailComponent product={product} n={2} />
       </Suspense>
 
-      <h1>Product Categories</h1>
-      <CategoryProductListComponent />
+      <Suspense
+        fallback={
+          <p className="mx-auto max-w-6xl px-6 py-12 text-neutral-500">
+            Loading recommendations...
+          </p>
+        }
+      >
+        <SearcParamComponent product={product} currentId={Number(id)} />
+      </Suspense>
     </>
   );
 }
