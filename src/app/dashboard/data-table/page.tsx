@@ -4,7 +4,7 @@ import { DataTable } from "./data-table";
 
 async function getData(): Promise<Products[]> {
   // Fetch data from your API here.
-  const response = await fetch(`${process.env.DUMMY_API_URL}/products?limit=10000`);
+  const response = await fetch(`${process.env.DUMMY_API_URL}/products?limit=1000`);
   const products = await response.json();
   console.log(`==>Preoduct Response:`, products);
   return products.products;

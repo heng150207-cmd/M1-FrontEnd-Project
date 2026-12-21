@@ -1,3 +1,4 @@
+import LoginAuthForm from "@/components/forms/auth/LoginAuthForm";
 
 export default function LoginPage() {
   const loginHendle = async () => {
@@ -7,8 +8,6 @@ export default function LoginPage() {
   };
   loginHendle().then((data) => console.log(data));
   return (
-    <div>
-      <button>Login</button>
-    </div>
+    <LoginAuthForm/>
   );
 }
