@@ -1,13 +1,27 @@
+"use client";
 import { RegisterAuthForm } from "@/components/forms/auth/RegisterAuthForm";
-
+import { useRouter } from "next/navigation";
 export default function RegisterPage() {
-  const loginHendle = async () => {
-    const response = await fetch("http://localhost:3000/api/register");
-    console.log(`===> Respone: `, response);
-    return response;
-  };
-  loginHendle().then((data) => console.log(data));
+  const router = useRouter();
+
+  async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const body = Object.fromEntries(new FormData(e.currentTarget));
+
+    const res = await fetch("http://localhost:3000/api/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+
+    if (res.ok) {
+      router.push("/");
+      router.refresh();
+    } else {
+      alert("Register failed");
+    }
+  }
   return (
     <RegisterAuthForm/>
-  );
+  )
 }

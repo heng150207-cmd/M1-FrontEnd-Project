@@ -1,26 +1,23 @@
+"use client";
 
+import { useRouter } from "next/navigation";
+import { Controller, useForm } from "react-hook-form";
 
-"use client"
-
-import { Controller, useForm } from "react-hook-form"
-
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
+} from "@/components/ui/card";
 import {
   Field,
-
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
+} from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 
 // const formSchema = z.object({
 //   username: z
@@ -52,9 +49,26 @@ export function RegisterAuthForm() {
     },
   });
 
-  function onSubmit(data: any) {
+  const router = useRouter();
+
+  async function onSubmit(data: any) {
     // login register will written here
     console.log(`===> Data when register: `, data);
+
+    const res = await fetch("/api/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+
+    const result = await res.json();
+    console.log("==> Register result:", res.status, result);
+
+    if (res.ok) {
+      router.push("/login"); // registered, now log in
+    } else {
+      alert(result?.error?.description ?? "Register failed");
+    }
   }
 
   return (

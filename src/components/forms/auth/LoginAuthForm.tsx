@@ -1,4 +1,5 @@
-"use client"
+"use client";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 
 const toast = {
@@ -18,6 +19,8 @@ type LoginFormData = {
 };
 
 export default function LoginAuthForm() {
+  const router = useRouter();
+
   const {
     register,
     handleSubmit,
@@ -30,27 +33,29 @@ export default function LoginAuthForm() {
   });
 
   const onHandleLogin = async (data: LoginFormData) => {
-      const response = await fetch('/api/login', {
-          method: 'POST',
-          headers: {
-              'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(data)
-      })
-      
-      const result = await response.json();
-      if (response?.ok && result?.refreshToken) {
-          toast.add({
-              type: 'success',
-              description: "You have logined Successfully!"
-          })
-      } else {
-                    toast.add({
-                      type: "error",
-                      description: "Incorrect password or email",
-                    });
-      }
-      return result;
+    const response = await fetch("/api/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    });
+
+    const result = await response.json();
+    if (response?.ok && result?.refreshToken) {
+      toast.add({
+        type: "success",
+        description: "You have logined Successfully!",
+      });
+      router.push("/"); // go to home page
+      router.refresh();
+    } else {
+      toast.add({
+        type: "error",
+        description: "Incorrect password or email",
+      });
+    }
+    return result;
   };
 
   return (
